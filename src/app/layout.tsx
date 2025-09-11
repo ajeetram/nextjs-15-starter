@@ -3,9 +3,8 @@ import { ThemeProvider } from "@/components/theme-provider";
 import { ModeToggle } from "@/components/darkmode-toggle";
 import { inter } from "@/lib/fonts";
 import "./globals.css";
-
+import { ChatContextProvider } from "@/context/context";
 export { metadata } from "@/lib/metadata";
-
 export default async function RootLayout({
   children,
 }: Readonly<{
@@ -17,11 +16,13 @@ export default async function RootLayout({
         <ThemeProvider
           attribute="class"
           defaultTheme="system"
-          enableSystem
+          enableSystem    
           disableTransitionOnChange
           storageKey="theme"
         >
+          <ChatContextProvider>
           {children}
+          </ChatContextProvider>
           <div className="absolute end-0 top-0 pe-4 pt-4">
             <ModeToggle />
           </div>

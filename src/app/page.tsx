@@ -1,14 +1,13 @@
-// src/app/page.tsx
-import HelloWorldSection from "@/components/sections/hello-world-section";
-import ServerGreeting from "@/components/sections/server-greeting";
 
-export default function Home() {
+import Home from "@/components/home/Home";
+import Layout from "@/components/Layout/Layout";
+
+export default function Page() {
+
+    
   return (
-    <div className="">
-      {/* server components */}
-      <ServerGreeting />
-      {/* client components */}
-      <HelloWorldSection />
-    </div>
+    <Layout >
+      <Home />
+    </Layout>
   );
 }
